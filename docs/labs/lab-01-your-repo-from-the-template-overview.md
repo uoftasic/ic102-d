@@ -52,7 +52,7 @@ If you haven't set up the workbench yet, do
    again, at the end.
 
 3. Install the test job's tools. GitHub's runner tests your design with Icarus Verilog 12.0 and
-   cocotb 2.1.0, and the workbench has 14.0 and 2.0.1, so the course installs the runner's
+   Python 3.11, and the workbench has Icarus 14.0 and Python 3.12, so the course installs the runner's
    versions next to the workbench's, in the course folder:
 
    ```bash
@@ -61,19 +61,19 @@ If you haven't set up the workbench yet, do
    make check-tools
    ```
 
-   `make install` took 4.7 s on a fast connection. It puts 178 MB on your own disk, in the course
+   `make install` took 4.0 s on a fast connection. It puts 177 MB on your own disk, in the course
    folder, so the tools are still there after the container restarts. You should see this table:
 
    ```
    Tool (job)             Runner         Here           Workbench      Status
    ----------             ------         ----           ---------      ------
-   Python (test)          3.11.18        3.11.16        3.12.3         ok (3.11)
-   cocotb (test)          2.1.0          2.1.0          2.0.1          ok
-   pytest (test)          8.4.2          8.4.2          9.1.1          ok
+   Python (test)          3.11.18        3.11.18        3.12.3         ok (3.11)
+   cocotb (test)          2.1.0          2.1.0          2.1.0          ok
+   pytest (test)          8.4.2          8.4.2          9.2.0          ok
    Icarus (test)          12.0           12.0           14.0           ok
    Icarus (gl_test)       13.0           13.0           14.0           ok
-   sky130A (gl_test)      8afc8346a57f   -              026824c7969c   not installed (optional)
-   LibreLane (gds)        3.0.14         -              3.1.0.dev3     not installed: the gds job runs on GitHub
+   sky130A (gl_test)      8afc8346a57f   -              1689ac3f2dc7   not installed (optional)
+   LibreLane (gds)        3.0.14         -              3.1.0.dev6     not installed: the gds job runs on GitHub
 
    All pinned tools are installed at the runner's versions.
    ```

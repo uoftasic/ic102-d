@@ -15,22 +15,23 @@ and use them from Lab 03 on.
 
 We read these from Tiny Tapeout's action files at the `ttsky26d` tag (commit `395eedb`) and from
 runner logs of Nov 15 and 16, 2026. "Course" is what `make install` in `labs/common/tt-tools`
-puts next to the workbench's own tools; "Workbench" is what the image `hpretl/iic-osic-tools:2026.08`
+puts next to the workbench's own tools; "Workbench" is what the image `hpretl/iic-osic-tools:2026.11`
 has.
 
 | Job | Tool | Runner | Course | Workbench |
 |---|---|---|---|---|
-| `test` | Python | 3.11.18 | 3.11.16 | 3.12.3 |
-| `test` | cocotb, pytest | 2.1.0, 8.4.2 | 2.1.0, 8.4.2 | 2.0.1, 9.1.1 |
+| `test` | Python | 3.11.18 | 3.11.18 | 3.12.3 |
+| `test` | cocotb, pytest | 2.1.0, 8.4.2 | 2.1.0, 8.4.2 | 2.1.0, 9.2.0 |
 | `test` | Icarus Verilog | 12.0 (Ubuntu's package) | 12.0, the same package | 14.0 |
 | `gl_test` | Icarus Verilog | 13.0 (Tiny Tapeout's package) | 13.0, the same package | 14.0 |
-| `gl_test` | sky130 standard cells | PDK commit `8afc8346` | the same, optional | PDK commit `026824c7` |
-| `gds` | LibreLane | 3.0.14, in LibreLane's Docker image | not installed | 3.1.0.dev3 |
-| `precheck` | Magic, KLayout | 8.3.568, 0.30.8, PDK commit `0536d02d` | not installed | 8.3.681, 0.30.11 |
+| `gl_test` | sky130 standard cells | PDK commit `8afc8346` | the same, optional | PDK commit `1689ac3f` |
+| `gds` | LibreLane | 3.0.14, in LibreLane's Docker image | not installed | 3.1.0.dev6 |
+| `precheck` | Magic, KLayout | 8.3.568, 0.30.8, PDK commit `0536d02d` | not installed | 8.3.706, 0.30.14 |
 
-The course's Python is 3.11.16 rather than the runner's 3.11.18, because 3.11.16 is the newest 3.11
-that the workbench's installer offers. Both are 3.11, which is all the workflow asks for
-(`python-version: '3.11'`), and cocotb's package is built for 3.11 either way. Three different commits of the sky130 PDK are in play: the one LibreLane used
+The course's Python is the runner's 3.11.18. The workflow asks only for 3.11
+(`python-version: '3.11'`), so the runner may move to a later 3.11 without notice, and cocotb's
+package is built for 3.11 either way. The workbench's cocotb is the runner's version too, but it
+runs on the workbench's Python 3.12 with pytest 9.2.0. Three different commits of the sky130 PDK are in play: the one LibreLane used
 to build your netlist, which `gl_test` uses too, the one precheck pins, and the workbench's. For a
 digital design only the first matters to you.
 
@@ -107,7 +108,7 @@ the tools package's README says how to rebuild the course's copy to match.
 ## What isn't reproduced
 
 - **The `gds` job.** It runs LibreLane 3.0.14 inside LibreLane's own Docker image, and Docker
-  doesn't run inside the workbench. The workbench's own LibreLane, 3.1.0.dev3, can harden a
+  doesn't run inside the workbench. The workbench's own LibreLane, 3.1.0.dev6, can harden a
   design, with different versions of Yosys, OpenROAD and Magic, so its numbers won't match the
   runner's exactly. For the digital labs the runner is the place a layout gets built.
 - **The `docs` job.** It checks two text files and builds a PDF; its log names the field or

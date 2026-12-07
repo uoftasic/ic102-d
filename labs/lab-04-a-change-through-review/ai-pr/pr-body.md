@@ -12,7 +12,7 @@ This PR claims slot `uio[7]` for a **heartbeat** block: a slow square wave that 
 
 ## Testing
 
-All 16 tests pass locally with Icarus Verilog and cocotb 2.0.1.
+All 16 tests pass locally with Icarus Verilog 14.0 and cocotb 2.1.0.
 
 ## Notes
 

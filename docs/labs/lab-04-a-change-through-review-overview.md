@@ -473,8 +473,8 @@ heartbeat never leaves the chip, while `info.yaml` calls it an output. `test/tes
 its only real assertion commented out ("flaky at gate level", which the pull request gives no
 evidence for), its last assertion (`in (0, 1)`) can't fail, and it never checks `uio_oe`. And
 the description says the tests pass
-"with cocotb 2.0.1", which is the workbench's version; the runner and the course's `make test`
-use 2.1.0.
+"with Icarus Verilog 14.0", which is the workbench's version; the runner's `test` job and the
+course's `make test` use 12.0, which rejects some code that 14.0 compiles.
 
 </details>
 

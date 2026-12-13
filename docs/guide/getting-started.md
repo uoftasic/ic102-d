@@ -96,7 +96,7 @@ later without changing its hash and the hash of every commit after it.
 
 The workbench has its own versions of the simulation tools, and GitHub's runner installs the
 versions Tiny Tapeout's workflows ask for. They differ: the runner's `test` job uses Icarus
-Verilog 12.0 and cocotb 2.1.0, and the workbench has 14.0 and 2.0.1. Lab 01 installs the runner's
+Verilog 12.0 and Python 3.11, and the workbench has Icarus 14.0 and Python 3.12. Lab 01 installs the runner's
 versions next to the workbench's, and `make test` runs your test with them, so a test that
 passes there passes on the runner. [Your tools and the runner's tools](your-tools-and-the-runners-tools.md)
 explains what that covers and what it doesn't.

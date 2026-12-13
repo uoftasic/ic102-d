@@ -55,7 +55,7 @@ for s in "$W/make-status.sh" "$W/no-results-is-bad.sh" "$HERE/solutions/bisect.s
   git bisect run "$s" > "$W/bisect.log" 2>&1
   grep -E "is the first bad commit|could be any of|^[0-9a-f]{40}$" "$W/bisect.log" | head -5
   git bisect log | grep -c '^git bisect \(good\|bad\|skip\)' | sed 's/^/   commits tested: /'
-  git bisect reset -q >/dev/null 2>&1
+  git bisect reset >/dev/null 2>&1
 done
 
 echo "== revert the planted commit on main"

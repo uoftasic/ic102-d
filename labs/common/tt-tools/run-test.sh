@@ -37,7 +37,7 @@ PROJECT="$(cd "$1" && pwd)" || die "no such folder: $1"
 [ -x "$ROOT/venv/bin/python" ] || die "the tools aren't installed yet; run: make install"
 
 # The runner has none of the workbench's settings. The workbench's PYTHONPATH
-# points at its own Python 3.12 packages, including cocotb 2.0.1.
+# points at its own Python 3.12 packages, including its own cocotb and pytest.
 unset PYTHONPATH
 case "$ICARUS" in
   12|13) [ -x "$ROOT/icarus-$ICARUS/bin/iverilog" ] || die "Icarus $ICARUS isn't installed yet; run: make install"

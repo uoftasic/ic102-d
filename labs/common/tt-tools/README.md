@@ -1,6 +1,6 @@
 # `labs/common/tt-tools`: the runner's test tools in the workbench
 
-When you push to a repository made from Tiny Tapeout's Verilog template, the `test` workflow runs your cocotb test on a GitHub runner with Python 3.11, cocotb 2.1.0, pytest 8.4.2 and Icarus Verilog 12.0, which it installs from Ubuntu's packages. The `gl_test` job in the `gds` workflow runs the same test again on the gate-level netlist, with Tiny Tapeout's own build of Icarus 13.0. The workbench image has cocotb 2.0.1 and Icarus 14.0, so a test that passes in the workbench has not yet passed with the runner's tools. This folder installs the runner's versions next to the workbench's, without changing the image, and runs your test the way each job does. IC102-D pins these versions on purpose; the other courses keep the workbench's.
+When you push to a repository made from Tiny Tapeout's Verilog template, the `test` workflow runs your cocotb test on a GitHub runner with Python 3.11, cocotb 2.1.0, pytest 8.4.2 and Icarus Verilog 12.0, which it installs from Ubuntu's packages. The `gl_test` job in the `gds` workflow runs the same test again on the gate-level netlist, with Tiny Tapeout's own build of Icarus 13.0. The workbench image has the same cocotb, 2.1.0, but Python 3.12, pytest 9.2.0 and Icarus 14.0, so a test that passes in the workbench has not yet passed with the runner's tools. This folder installs the runner's versions next to the workbench's, without changing the image, and runs your test the way each job does. IC102-D pins these versions on purpose; the other courses keep the workbench's.
 
 The writeups that use it are [Lab 03](https://uoftasic.com/ic102-d/labs/lab-03-make-it-yours-overview.html) and [Lab 05](https://uoftasic.com/ic102-d/labs/lab-05-find-the-commit-that-broke-it-overview.html), and [Your tools and the runner's tools](https://uoftasic.com/ic102-d/guide/your-tools-and-the-runners-tools.html) explains why the versions differ.
 
@@ -16,7 +16,7 @@ cd labs/common/tt-tools
 make install
 ```
 
-`make install` took 4.7 s on one CPU core with a fast connection and leaves 178 MB in `.local/`: Python 3.11 (90 MB), a venv with cocotb and pytest (23 MB), Icarus 12.0 (6.7 MB) and Icarus 13.0 (58 MB). `.local/` is on your own disk (the workspace folder is mounted at `/foss/designs`), so it survives a container restart and you install once. If a download fails partway, run `make install` again: it skips the parts that finished.
+`make install` took 4.0 s on one CPU core with a fast connection and leaves 177 MB in `.local/`: Python 3.11 (90 MB), a venv with cocotb and pytest (23 MB), Icarus 12.0 (6.7 MB) and Icarus 13.0 (58 MB). `.local/` is on your own disk (the workspace folder is mounted at `/foss/designs`), so it survives a container restart and you install once. If a download fails partway, run `make install` again: it skips the parts that finished.
 
 Then check what you got:
 
@@ -29,18 +29,18 @@ You should see:
 ```
 Tool (job)             Runner         Here           Workbench      Status
 ----------             ------         ----           ---------      ------
-Python (test)          3.11.18        3.11.16        3.12.3         ok (3.11)
-cocotb (test)          2.1.0          2.1.0          2.0.1          ok
-pytest (test)          8.4.2          8.4.2          9.1.1          ok
+Python (test)          3.11.18        3.11.18        3.12.3         ok (3.11)
+cocotb (test)          2.1.0          2.1.0          2.1.0          ok
+pytest (test)          8.4.2          8.4.2          9.2.0          ok
 Icarus (test)          12.0           12.0           14.0           ok
 Icarus (gl_test)       13.0           13.0           14.0           ok
-sky130A (gl_test)      8afc8346a57f   -              026824c7969c   not installed (optional)
-LibreLane (gds)        3.0.14         -              3.1.0.dev3     not installed: the gds job runs on GitHub
+sky130A (gl_test)      8afc8346a57f   -              1689ac3f2dc7   not installed (optional)
+LibreLane (gds)        3.0.14         -              3.1.0.dev6     not installed: the gds job runs on GitHub
 
 All pinned tools are installed at the runner's versions.
 ```
 
-The "Runner" column is what the template's jobs used when we read their logs on Nov 15 and 16, 2026, "Here" is what `make install` put in `.local/`, and "Workbench" is what the image has. Python matches on 3.11 rather than on the last digit, because the `uv` in the image offers nothing newer than 3.11.16; the cocotb package is built for 3.11 either way. (cocotb's startup log says `Using Python 3.11.14 interpreter` both here and on the runner, although the runner runs 3.11.18 and this venv 3.11.16, so that line reports the Python cocotb's package was built with, not the one running it.)
+The "Runner" column is what the template's jobs used when we read their logs on Nov 15 and 16, 2026, "Here" is what `make install` put in `.local/`, and "Workbench" is what the image has. Python is checked on 3.11 rather than on the last digit, because the workflow asks only for '3.11' and the runner takes whichever 3.11 it has that day; the cocotb package is built for 3.11 either way. (cocotb's startup log says `Using Python 3.11.14 interpreter` both here and on the runner, although both run 3.11.18, so that line reports the Python cocotb's package was built with, not the one running it.)
 
 To see the whole chain work, run the template's own test, from the template commit the course was written against:
 
@@ -115,12 +115,10 @@ This copies the netlist to `test/gate_level_netlist.v` and runs `GATES=yes make`
 
 | Difference | Why it doesn't change the result |
 |---|---|
-| Python 3.11.16 here, 3.11.18 on the runner | `setup-python` asks only for '3.11', so the runner itself takes whichever 3.11 it has that day. The packages are identical. |
 | Icarus is unpacked from the same two `.deb` files the runner installs, behind wrappers that point it at its own helper folder | Same binaries; the wrappers add `-B` and `-M` paths and nothing else. |
 | The gl-test PDK has only `sky130_fd_sc_hd` | `gl_test` reads two files from that library and nothing else in the PDK. |
-| The `gds` job isn't reproduced | It runs LibreLane 3.0.14 inside LibreLane's own Docker image (Yosys 0.62, Magic 8.3.623, Netgen 1.5.316, Verilator 5.044 in the logs), and Docker doesn't run inside the workbench. The workbench's own LibreLane 3.1.0.dev3 can harden your design, but with different tool versions, so its results won't match the runner's exactly. |
+| The `gds` job isn't reproduced | It runs LibreLane 3.0.14 inside LibreLane's own Docker image (Yosys 0.62, Magic 8.3.623, Netgen 1.5.316, Verilator 5.044 in the logs), and Docker doesn't run inside the workbench. The workbench's own LibreLane 3.1.0.dev6 can harden your design, but with different tool versions, so its results won't match the runner's exactly. |
 | The `docs` job and `tt-support-tools` aren't installed | They check `info.yaml` and `docs/info.md`, not your design, and the docs job's log names the field or section that's wrong. |
-| The runner's machine is Ubuntu 24.04.5, the workbench 24.04.4 | Nothing here depends on the point release. |
 
 ## Troubleshooting
 
@@ -134,7 +132,7 @@ This copies the netlist to `test/gate_level_netlist.v` and runs `GATES=yes make`
 
 | Target | What it does | Time (one core) |
 |---|---|---|
-| `make install` | Python 3.11 with cocotb and pytest, Icarus 12.0 and 13.0, into `.local/` | 4.7 s |
+| `make install` | Python 3.11 with cocotb and pytest, Icarus 12.0 and 13.0, into `.local/` | 4.0 s |
 | `make install-gl` | The `sky130_fd_sc_hd` models for `make gl-test` | 7 s |
 | `make check-tools` | Print each version next to the pin and the workbench's | instant |
 | `make selftest` | The template's own test, as the test job runs it | 3 s |

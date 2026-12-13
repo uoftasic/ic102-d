@@ -32,7 +32,7 @@ Tiny Tapeout asks for, with every check green, but you won't create a project on
 | | |
 |---|---|
 | Prerequisites | [IC101](https://uoftasic.com/ic101/), and a GitHub account of your own |
-| Tools | The workbench image `hpretl/iic-osic-tools:2026.08`, plus the versions Tiny Tapeout's runner uses, which Lab 01 installs next to it: Icarus Verilog 12.0 and 13.0, cocotb 2.1.0 and Python 3.11 |
+| Tools | The workbench image `hpretl/iic-osic-tools:2026.11`, plus the versions Tiny Tapeout's runner uses, which Lab 01 installs next to it: Icarus Verilog 12.0 and 13.0, cocotb 2.1.0 and Python 3.11 |
 | GitHub | Public repositories on your own account, with free runners and Pages, and a partner in the course for Lab 04. The course doesn't use the team's GitHub organization. |
 | Total time | About 9 hours 5 minutes, self-paced, including waits for GitHub's runners but not for your Lab 04 partner. The Course path rows below add up to that. |
 
